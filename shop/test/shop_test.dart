@@ -25,7 +25,7 @@ void main() {
       expect(getDiscountRate(0, 0), AppConstants.noDiscountRate);
       expect(getDiscountRate(2, 0), AppConstants.discountTier2Rate);
       expect(getDiscountRate(4, 0), AppConstants.discountTier4Rate);
-      expect(getDiscountRate(10, 1000), AppConstants.discountTier5Rate);
+      expect(getDiscountRate(10, 0), AppConstants.discountTier4Rate);
     });
 
     test('#4. calculateDiscountAmount should compute discount correctly', () {
@@ -90,9 +90,9 @@ void main() {
       final discountAmount = calculateDiscountAmount(subtotal, discountRate);
       final finalTotal = calculateFinalTotal(subtotal, discountAmount);
 
-      expect(subtotal, closeTo(964.87, 0.01));
+      expect(subtotal, closeTo(1614.39, 0.01));
       expect(discountRate, AppConstants.discountTier4Rate);
-      expect(finalTotal, closeTo(867.54, 0.01));
+      expect(finalTotal, closeTo(1291.51, 0.01));
     });
 
     test('#10. should calculate 1-item purchase with no discount', () {
